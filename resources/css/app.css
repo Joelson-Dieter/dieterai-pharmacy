@@ -1,0 +1,1236 @@
+@import 'tailwindcss';
+
+/*
+|--------------------------------------------------------------------------
+| DIETERAI PHARMACY MANAGEMENT SYSTEM
+| OFFICIAL DESIGN SYSTEM
+|--------------------------------------------------------------------------
+| Primary: Egyptian Blue #1034A6
+| Secondary: Stone Blue #738BA5
+| Layout: Professional, compact and responsive
+|--------------------------------------------------------------------------
+*/
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', 'Segoe UI', Arial, sans-serif;
+
+    --color-egyptian: #1034A6;
+    --color-egyptian-dark: #0B277E;
+    --color-egyptian-light: #E9EEFF;
+
+    --color-stone: #738BA5;
+    --color-stone-dark: #526B86;
+    --color-stone-light: #EDF1F5;
+
+    --color-pharmacy-bg: #F3F6FA;
+    --color-pharmacy-surface: #FFFFFF;
+    --color-pharmacy-text: #263449;
+    --color-pharmacy-muted: #718096;
+    --color-pharmacy-border: #E2E8F0;
+
+    --color-pharmacy-success: #15803D;
+    --color-pharmacy-warning: #D97706;
+    --color-pharmacy-danger: #DC2626;
+
+    --radius-pharmacy: 10px;
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--color-pharmacy-bg);
+        color: var(--color-pharmacy-text);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    ::selection {
+        background: var(--color-egyptian-light);
+        color: var(--color-egyptian-dark);
+    }
+}
+
+/* ==========================================================================
+   APPLICATION LAYOUT
+   ========================================================================== */
+
+@layer components {
+
+    .pharmacy-app {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        background: var(--color-pharmacy-bg);
+    }
+
+    .pharmacy-sidebar {
+        width: 260px;
+        min-width: 0;
+        min-height: 100vh;
+        background: #102F85;
+        color: #FFFFFF;
+        flex-shrink: 0;
+        transition: width 0.25s ease;
+    }
+
+    .pharmacy-main {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .pharmacy-topbar {
+        width: 100%;
+        min-height: 66px;
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--color-pharmacy-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 0 22px;
+    }
+
+    .pharmacy-content {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 20px 22px 26px;
+    }
+
+    .pharmacy-page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pharmacy-section {
+        margin-bottom: 20px;
+        min-width: 0;
+    }
+
+    /* ==========================================================================
+       BRANDING
+       ========================================================================== */
+
+    .pharmacy-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 17px;
+        border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .pharmacy-brand-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: #FFFFFF;
+        color: var(--color-egyptian);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    .pharmacy-brand-name {
+        font-size: 16px;
+        font-weight: 750;
+        letter-spacing: 0.3px;
+    }
+
+    .pharmacy-brand-subtitle {
+        color: #CBD8F5;
+        font-size: 11px;
+        margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       SIDEBAR NAVIGATION
+       ========================================================================== */
+
+    .pharmacy-nav {
+        padding: 15px 11px;
+    }
+
+    .pharmacy-nav-heading {
+        color: #AFC0E8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        padding: 14px 11px 7px;
+    }
+
+    .pharmacy-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 40px;
+        padding: 9px 11px;
+        margin-bottom: 3px;
+        border-radius: 7px;
+        color: #DFE7F8;
+        font-size: 13px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .pharmacy-nav-link:hover {
+        background: rgba(255,255,255,0.12);
+        color: #FFFFFF;
+    }
+
+    .pharmacy-nav-link.active {
+        background: #FFFFFF;
+        color: var(--color-egyptian);
+        font-weight: 700;
+    }
+
+    .pharmacy-nav-icon {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       PAGE HEADERS
+       ========================================================================== */
+
+    .pharmacy-page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+        min-width: 0;
+    }
+
+    .pharmacy-page-heading {
+        min-width: 0;
+    }
+
+    .pharmacy-page-title {
+        font-size: 22px;
+        line-height: 1.3;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+        color: #1E2E45;
+        margin: 0;
+    }
+
+    .pharmacy-page-subtitle {
+        font-size: 13px;
+        color: var(--color-pharmacy-muted);
+        margin-top: 4px;
+    }
+
+    .pharmacy-page-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 9px;
+        flex-shrink: 0;
+    }
+
+    
+/* ==========================================================================
+   HORIZONTAL SUMMARY CARDS — GLOBAL DESIGN SYSTEM
+   ========================================================================== */
+
+.pharmacy-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 20px;
+    align-items: stretch;
+}
+
+.pharmacy-stats-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pharmacy-stats-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pharmacy-stats-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pharmacy-stat-card {
+    --stat-accent: #1034A6;
+    --stat-tint: #E9EEFF;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    min-width: 0;
+    min-height: 122px;
+    padding: 17px 18px 16px 20px;
+    overflow: hidden;
+
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 13px;
+
+    box-shadow:
+        0 2px 5px rgba(31, 49, 75, 0.025),
+        0 6px 18px rgba(31, 49, 75, 0.025);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Smooth coloured left edge */
+.pharmacy-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: var(--stat-accent);
+    border-radius: 13px 0 0 13px;
+}
+
+.pharmacy-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #D8E1EF;
+    box-shadow:
+        0 4px 10px rgba(31, 49, 75, 0.045),
+        0 10px 25px rgba(31, 49, 75, 0.055);
+}
+
+.pharmacy-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pharmacy-stat-label {
+    color: #718096;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.15px;
+}
+
+.pharmacy-stat-value {
+    margin-top: 10px;
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 750;
+    color: #263449;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.pharmacy-stat-description {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #718096;
+}
+
+.pharmacy-stat-icon {
+    width: 41px;
+    height: 41px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--stat-tint);
+    color: var(--stat-accent);
+    flex-shrink: 0;
+}
+
+.pharmacy-stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Colour variants */
+
+.pharmacy-stat-card-primary,
+.pharmacy-stat-card-blue {
+    --stat-accent: #1034A6;
+    --stat-tint: #E9EEFF;
+}
+
+.pharmacy-stat-card-success,
+.pharmacy-stat-card-green {
+    --stat-accent: #15803D;
+    --stat-tint: #DCFCE7;
+}
+
+.pharmacy-stat-card-warning,
+.pharmacy-stat-card-amber {
+    --stat-accent: #D97706;
+    --stat-tint: #FEF3C7;
+}
+
+.pharmacy-stat-card-danger,
+.pharmacy-stat-card-red {
+    --stat-accent: #DC2626;
+    --stat-tint: #FEE2E2;
+}
+
+.pharmacy-stat-card-stone {
+    --stat-accent: #738BA5;
+    --stat-tint: #EDF1F5;
+}
+
+   
+/* ==========================================================================
+   GENERAL CARDS — GLOBAL CONTENT CARD SYSTEM
+   ========================================================================== */
+
+.pharmacy-card {
+    position: relative;
+    min-width: 0;
+    padding: 19px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 13px;
+
+    box-shadow:
+        0 2px 5px rgba(31, 49, 75, 0.025),
+        0 6px 18px rgba(31, 49, 75, 0.025);
+
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pharmacy-card:hover {
+    border-color: #DCE4EF;
+    box-shadow: 0 5px 18px rgba(31, 49, 75, 0.055);
+}
+
+.pharmacy-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #EDF0F5;
+}
+
+.pharmacy-card-title {
+    font-size: 14px;
+    font-weight: 750;
+    color: #263449;
+    margin: 0;
+}
+
+.pharmacy-card-subtitle {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 4px;
+}
+
+.pharmacy-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.pharmacy-card-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Optional coloured content card edges */
+
+.pharmacy-card-accent {
+    border-left: 4px solid #1034A6;
+}
+
+.pharmacy-card-accent-success {
+    border-left: 4px solid #15803D;
+}
+
+.pharmacy-card-accent-warning {
+    border-left: 4px solid #D97706;
+}
+
+.pharmacy-card-accent-danger {
+    border-left: 4px solid #DC2626;
+}
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+
+    .pharmacy-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 37px;
+        padding: 9px 14px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 650;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+
+    .pharmacy-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .pharmacy-btn-primary {
+        background: var(--color-egyptian);
+        color: #FFFFFF;
+    }
+
+    .pharmacy-btn-primary:hover {
+        background: var(--color-egyptian-dark);
+    }
+
+    .pharmacy-btn-secondary {
+        background: var(--color-stone);
+        color: #FFFFFF;
+    }
+
+    .pharmacy-btn-secondary:hover {
+        background: var(--color-stone-dark);
+    }
+
+    .pharmacy-btn-outline {
+        background: #FFFFFF;
+        color: var(--color-pharmacy-text);
+        border-color: var(--color-pharmacy-border);
+    }
+
+    .pharmacy-btn-outline:hover {
+        background: var(--color-stone-light);
+    }
+
+    .pharmacy-btn-danger {
+        background: #DC2626;
+        color: #FFFFFF;
+    }
+
+    .pharmacy-btn-danger:hover {
+        background: #B91C1C;
+    }
+
+    .pharmacy-btn-sm {
+        min-height: 31px;
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    /* ==========================================================================
+       FILTERS AND SEARCH
+       ========================================================================== */
+
+    .pharmacy-filter-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .pharmacy-search {
+        position: relative;
+        flex: 1 1 230px;
+        min-width: 180px;
+    }
+
+    .pharmacy-search input {
+        width: 100%;
+        min-height: 39px;
+        padding: 9px 12px 9px 36px;
+        border: 1px solid #D8E0EA;
+        border-radius: 7px;
+        background: #FFFFFF;
+        font-size: 13px;
+        outline: none;
+    }
+
+    .pharmacy-search input:focus {
+        border-color: var(--color-egyptian);
+        box-shadow: 0 0 0 3px rgba(16, 52, 166, 0.09);
+    }
+
+    .pharmacy-search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9AA6B5;
+        pointer-events: none;
+    }
+
+    .pharmacy-search-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .pharmacy-filter-select {
+        min-width: 150px;
+        max-width: 220px;
+    }
+
+    /* ==========================================================================
+       FORMS
+       ========================================================================== */
+
+    .pharmacy-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+    }
+
+    .pharmacy-form-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pharmacy-form-group {
+        min-width: 0;
+    }
+
+    .pharmacy-form-full {
+        grid-column: 1 / -1;
+    }
+
+    .pharmacy-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        font-weight: 650;
+        color: #34445A;
+    }
+
+    .pharmacy-required {
+        color: #DC2626;
+    }
+
+    .pharmacy-input,
+    .pharmacy-select,
+    .pharmacy-textarea {
+        width: 100%;
+        min-height: 40px;
+        padding: 9px 11px;
+        background: #FFFFFF;
+        border: 1px solid #D8E0EA;
+        border-radius: 7px;
+        outline: none;
+        font-size: 13px;
+        color: var(--color-pharmacy-text);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pharmacy-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .pharmacy-input:focus,
+    .pharmacy-select:focus,
+    .pharmacy-textarea:focus {
+        border-color: var(--color-egyptian);
+        box-shadow: 0 0 0 3px rgba(16, 52, 166, 0.09);
+    }
+
+    .pharmacy-input::placeholder,
+    .pharmacy-textarea::placeholder {
+        color: #9AA6B5;
+    }
+
+    .pharmacy-input-error {
+        border-color: #DC2626;
+    }
+
+    .pharmacy-help {
+        display: block;
+        margin-top: 5px;
+        font-size: 11px;
+        color: var(--color-pharmacy-muted);
+    }
+
+    .pharmacy-error {
+        display: block;
+        margin-top: 5px;
+        font-size: 11px;
+        color: #DC2626;
+    }
+
+    .pharmacy-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--color-pharmacy-border);
+    }
+
+    /* ==========================================================================
+       TABLES
+       ========================================================================== */
+
+    .pharmacy-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        background: #FFFFFF;
+        border: 1px solid var(--color-pharmacy-border);
+        border-radius: 9px;
+    }
+
+    .pharmacy-table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .pharmacy-table thead {
+        background: #F5F7FB;
+    }
+
+    .pharmacy-table th {
+        padding: 12px 13px;
+        text-align: left;
+        font-weight: 700;
+        color: #526174;
+        border-bottom: 1px solid var(--color-pharmacy-border);
+    }
+
+    .pharmacy-table td {
+        padding: 12px 13px;
+        border-bottom: 1px solid #EDF0F5;
+        color: #435166;
+        vertical-align: middle;
+    }
+
+    .pharmacy-table tbody tr:hover {
+        background: #F8FAFD;
+    }
+
+    .pharmacy-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .pharmacy-table-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .pharmacy-table-empty {
+        padding: 35px 15px !important;
+        text-align: center;
+        color: var(--color-pharmacy-muted);
+    }
+
+    .pharmacy-table-primary {
+        color: #263449;
+        font-weight: 700;
+    }
+
+    .pharmacy-table-secondary {
+        display: block;
+        margin-top: 3px;
+        font-size: 11px;
+        color: var(--color-pharmacy-muted);
+    }
+
+    /* ==========================================================================
+       STATUS BADGES
+       ========================================================================== */
+
+    .pharmacy-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .pharmacy-badge-success {
+        background: #DCFCE7;
+        color: #166534;
+    }
+
+    .pharmacy-badge-warning {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .pharmacy-badge-danger {
+        background: #FEE2E2;
+        color: #991B1B;
+    }
+
+    .pharmacy-badge-info {
+        background: #E9EEFF;
+        color: #1034A6;
+    }
+
+    .pharmacy-badge-neutral {
+        background: #EDF1F5;
+        color: #526174;
+    }
+
+    /* ==========================================================================
+       ALERTS AND NOTIFICATIONS
+       ========================================================================== */
+
+    .pharmacy-alert {
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    .pharmacy-alert-success {
+        color: #166534;
+        background: #DCFCE7;
+        border-color: #BBF7D0;
+    }
+
+    .pharmacy-alert-danger {
+        color: #991B1B;
+        background: #FEE2E2;
+        border-color: #FECACA;
+    }
+
+    .pharmacy-alert-warning {
+        color: #92400E;
+        background: #FEF3C7;
+        border-color: #FDE68A;
+    }
+
+    .pharmacy-alert-info {
+        color: #1E40AF;
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+    }
+
+    /* ==========================================================================
+       PAGINATION
+       ========================================================================== */
+
+    .pharmacy-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .pharmacy-pagination-info {
+        font-size: 12px;
+        color: var(--color-pharmacy-muted);
+    }
+
+    /* ==========================================================================
+       AUTHENTICATION
+       ========================================================================== */
+
+    .pharmacy-auth-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 25px;
+        background: #F3F6FA;
+    }
+
+    .pharmacy-auth-card {
+        width: 100%;
+        max-width: 430px;
+        padding: 35px;
+        background: #FFFFFF;
+        border: 1px solid var(--color-pharmacy-border);
+        border-radius: 13px;
+        box-shadow: 0 15px 45px rgba(16, 52, 166, 0.07);
+    }
+
+    /* ==========================================================================
+       UTILITY CLASSES
+       ========================================================================== */
+
+    .pharmacy-divider {
+        height: 1px;
+        background: var(--color-pharmacy-border);
+        margin: 16px 0;
+    }
+
+    .pharmacy-muted {
+        color: var(--color-pharmacy-muted);
+    }
+
+    .pharmacy-text-primary {
+        color: var(--color-egyptian);
+    }
+
+    .pharmacy-text-success {
+        color: var(--color-pharmacy-success);
+    }
+
+    .pharmacy-text-danger {
+        color: var(--color-pharmacy-danger);
+    }
+
+    .pharmacy-text-right {
+        text-align: right;
+    }
+
+    .pharmacy-text-center {
+        text-align: center;
+    }
+
+    .pharmacy-flex {
+        display: flex;
+    }
+
+    .pharmacy-flex-between {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .pharmacy-flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    .pharmacy-gap-2 {
+        gap: 8px;
+    }
+
+    .pharmacy-gap-3 {
+        gap: 12px;
+    }
+
+    .pharmacy-w-full {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   LARGE DESKTOP SCREENS
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+    .pharmacy-content {
+        padding: 22px 28px 30px;
+    }
+
+    .pharmacy-topbar {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .pharmacy-stats-grid {
+        gap: 16px;
+    }
+}
+
+/* ==========================================================================
+   LAPTOP AND MEDIUM SCREENS
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+    .pharmacy-stats-grid-4,
+    .pharmacy-stats-grid:not(.pharmacy-stats-grid-2):not(.pharmacy-stats-grid-3) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pharmacy-form-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pharmacy-card-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .pharmacy-content {
+        padding: 18px;
+    }
+
+    .pharmacy-topbar {
+        padding: 0 18px;
+    }
+
+    .pharmacy-sidebar {
+        width: 235px;
+    }
+}
+
+/* ==========================================================================
+   TABLET AND MOBILE SCREENS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .pharmacy-sidebar {
+        display: none;
+    }
+
+    .pharmacy-main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pharmacy-topbar {
+        padding: 0 14px;
+        min-height: 62px;
+    }
+
+    .pharmacy-content {
+        padding: 14px;
+    }
+
+    .pharmacy-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pharmacy-page-actions {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .pharmacy-page-title {
+        font-size: 20px;
+    }
+
+    .pharmacy-card {
+        padding: 14px;
+    }
+
+    .pharmacy-stats-grid,
+    .pharmacy-stats-grid-2,
+    .pharmacy-stats-grid-3,
+    .pharmacy-stats-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .pharmacy-stat-card {
+        min-height: 105px;
+        padding: 13px;
+    }
+
+    .pharmacy-stat-value {
+        font-size: 22px;
+    }
+
+    .pharmacy-card-grid,
+    .pharmacy-card-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .pharmacy-form-grid,
+    .pharmacy-form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .pharmacy-form-full {
+        grid-column: auto;
+    }
+
+    .pharmacy-filter-bar {
+        align-items: stretch;
+    }
+
+    .pharmacy-search {
+        flex-basis: 100%;
+    }
+
+    .pharmacy-filter-select {
+        flex: 1 1 140px;
+        max-width: none;
+    }
+
+    .pharmacy-auth-card {
+        padding: 25px 20px;
+    }
+}
+
+/* ==========================================================================
+   SMALL MOBILE SCREENS
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    .pharmacy-content {
+        padding: 11px;
+    }
+
+    .pharmacy-topbar {
+        padding: 0 11px;
+    }
+
+    .pharmacy-stats-grid,
+    .pharmacy-stats-grid-2,
+    .pharmacy-stats-grid-3,
+    .pharmacy-stats-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .pharmacy-stat-card {
+        min-height: 100px;
+        padding: 11px;
+    }
+
+    .pharmacy-stat-label {
+        font-size: 11px;
+    }
+
+    .pharmacy-stat-value {
+        font-size: 20px;
+    }
+
+    .pharmacy-stat-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pharmacy-stat-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .pharmacy-page-title {
+        font-size: 19px;
+    }
+
+    .pharmacy-btn {
+        font-size: 12px;
+        padding: 8px 11px;
+    }
+
+    .pharmacy-auth-card {
+        padding: 22px 17px;
+    }
+
+    .pharmacy-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+/* =========================================================
+   DIETERAI PHARMACY — GLOBAL CARD STANDARDISATION
+   Applies across Blade views without editing individual pages.
+   ========================================================= */
+
+/* Main white cards */
+.pharmacy-card,
+div[class~="rounded-xl"][class~="border"][class~="bg-white"],
+div[class~="rounded-lg"][class~="border"][class~="bg-white"] {
+    background-color: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.035),
+        0 3px 10px rgba(15, 23, 42, 0.035);
+}
+
+/* Standardise the common card padding */
+div[class~="rounded-xl"][class~="border"][class~="bg-white"][class~="p-4"],
+div[class~="rounded-xl"][class~="border"][class~="bg-white"][class~="p-5"],
+div[class~="rounded-lg"][class~="border"][class~="bg-white"][class~="p-4"],
+div[class~="rounded-lg"][class~="border"][class~="bg-white"][class~="p-5"] {
+    padding: 1.25rem;
+}
+
+/* Cards that contain tables or other edge-to-edge content */
+div[class~="overflow-hidden"][class~="rounded-xl"][class~="border"][class~="bg-white"] {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+/* Consistent hover behaviour for standard cards */
+div[class~="rounded-xl"][class~="border"][class~="bg-white"]:not([class~="overflow-hidden"]),
+div[class~="rounded-lg"][class~="border"][class~="bg-white"] {
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+/* Subtle hover effect */
+div[class~="rounded-xl"][class~="border"][class~="bg-white"]:hover:not([class~="overflow-hidden"]),
+div[class~="rounded-lg"][class~="border"][class~="bg-white"]:hover {
+    border-color: #CBD5E1;
+    box-shadow:
+        0 2px 5px rgba(15, 23, 42, 0.045),
+        0 5px 14px rgba(15, 23, 42, 0.045);
+}
+
+/* Keep existing coloured alerts and status panels meaningful.
+   They are intentionally not included in the white-card rules. */
+
+}
